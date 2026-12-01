@@ -12,7 +12,7 @@
 
 ### 程式實作
 
-完整程式見 [main.cpp](main.cpp)。用 GCC 或 MinGW 可以執行 `g++ -std=c++17 main.cpp -o homework` 編譯。
+```cpp
 
 以下用 A = 3x² + 2x + 1、B = x − 1 說明程式怎麼算。
 
