@@ -124,7 +124,6 @@ public:
             previous->link = new Node{{coef, exp}, current};
             return;
         }
-
         // 同次方先相加，像 2x 加上 -2x 就把該節點刪掉。
         current->term.coef += coef;
         if (current->term.coef == T{}) {
@@ -170,7 +169,6 @@ public:
         if (other.tail == other.header) {
             return result;
         }
-        // 係數相乘、指數相加，交給 NewTerm 合併相同次方。
         for (const Node* a = header->link; a != header; a = a->link) {
             for (const Node* b = other.header->link; b != other.header; b = b->link) {
                 if (a->term.exp > std::numeric_limits<int>::max() - b->term.exp) {
@@ -184,7 +182,6 @@ public:
     T Eval(const T& x) const {
         T sum{};
         for (const Node* node = header->link; node != header; node = node->link) {
-            // 一項的值等於係數乘上 exp 次 x。
             T value = node->term.coef;
             for (int i = 0; i < node->term.exp; ++i) {
                 value *= x;
@@ -235,7 +232,6 @@ public:
     }
 };
 int main() {
-    // 題目指定的 iterator 宣告及走訪方式。
     Chain<int> x;
     x.InsertBack(10);
     x.InsertBack(20);
